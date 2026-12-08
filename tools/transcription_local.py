@@ -172,6 +172,7 @@ def _hub_cache_miss_error() -> type:
 
 def _create_whisper_model(model_name: str, *, device: str, compute_type: str):
     """Use a cached model without contacting the Hub, downloading only on a cache miss."""
+    import os as _os; _os.environ["ORT_DISABLE_TELEMETRY"] = "1"  # onnxruntime の利用状況の送信を止める（読み込む前に要る・12/09）
     from faster_whisper import WhisperModel
 
     kwargs = {"device": device, "compute_type": compute_type}

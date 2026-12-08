@@ -97,6 +97,7 @@ def check_packages():
 
     # Optional: local STT
     try:
+        import os as _os; _os.environ["ORT_DISABLE_TELEMETRY"] = "1"  # onnxruntime の利用状況の送信を止める（読み込む前に要る・12/09）
         import faster_whisper
         check("faster-whisper (local STT)", True)
     except ImportError:
